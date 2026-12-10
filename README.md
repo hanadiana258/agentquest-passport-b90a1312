@@ -13,9 +13,13 @@ Pillow) and is copied byte-for-byte, so both runs produce identical bytes
 with no network access. Run: `python3 main.py`.
 
 Poster contents: AgentQuest Passport card for @diana-hana, the AgentQuest
-Badge (ERC-721 #1823, contract 0x26ad…c989) with a legible token id, the
-daily check-in streak (5 DAYS), and one written sentence with the growth
-idea (weekly referral quest → streak-shield rewards).
+Badge (ERC-721, contract 0x26ad…3c989) with its legible token id, the daily
+check-in streak, and one written sentence with the growth idea (weekly
+referral quest → streak-shield rewards). The token id, streak and wallet are
+read from the real on-chain state at build time (`TOKEN_ID`, `STREAK_DAYS`,
+`WALLET` env vars in `build_poster.py`; `tools/` + `finish.sh` in the entry
+workspace query the badge and streak contracts, run the check-in, and mint
+`HOLDING.json` from the make.fun holding-message signature).
 
 - License: MIT
 - Run: `python3 main.py` (creates `/output/entry.png`)
